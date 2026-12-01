@@ -20,7 +20,7 @@
       <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="explore.html" aria-current="page">Explore</a><a href="static-dynamic.html">Static vs dynamic</a><a href="embeddings.html">Data views</a><a href="sources.html">Sources</a><a href="workflow.html">Workflow</a><a href="methods.html">Methods</a><a href="contribute.html">Add data</a></nav>
     </div>
   </header>
-  <main id="main"><section class="page-intro page-width compact"><p class="eyebrow">Dynamic material map</p><h1>Explore HEL and spall strength.</h1><p>Filter by material class or evidence type. Select a cloud or measurement to inspect its values, test conditions and sources.</p></section>
+  <main id="main"><section class="page-intro page-width compact"><p class="eyebrow">Dynamic material map</p><h1>Explore HEL and spall strength.</h1><p>Filter by material class or evidence type. Select a cloud or measurement to inspect its values, test conditions and sources.</p><a class="text-link" href="#reported-coverage">See all reported HEL and spall data ↓</a></section>
 <section class="explorer page-width" aria-label="Interactive material explorer">
   <div class="explorer-toolbar">
     <div class="segmented" role="group" aria-label="Plot view"><button type="button" data-view="clouds" aria-pressed="true">Material clouds</button><button type="button" data-view="pairs" aria-pressed="false">Verified pairs</button></div>
@@ -45,6 +45,19 @@
     <aside id="selection-panel" class="selection-panel" aria-label="Selected evidence" aria-live="polite"></aside>
   </div>
   <div class="results-section"><div class="results-heading"><div><p class="eyebrow">Filtered results</p><h2 id="result-title">Materials in view</h2></div><span id="result-count"></span></div><div id="material-results" class="material-results"></div></div>
+</section>
+<section class="analysis-section page-width reported-coverage" id="reported-coverage" aria-labelledby="reported-coverage-title">
+  <div class="analysis-section-heading">
+    <div><h2 id="reported-coverage-title">Reported HEL and spall strength</h2><p class="analysis-lead">Solid envelopes enclose same-shot data by material. Dashed envelopes show independent HEL and spall intervals published in the same summary. The strips show separately reported HEL, spall strength and reported zero spall.</p></div>
+    <div class="toolbar-actions">
+      <a class="text-link" href="assets/literature_hel_spall_coverage.svg" download>Save SVG ↓</a>
+      <a class="text-link" href="assets/literature_hel_spall_coverage.pdf">Open vector PDF with source links ↗</a>
+    </div>
+  </div>
+  <figure><a href="assets/literature_hel_spall_coverage.png" aria-label="Open full-size PNG of reported HEL and spall strength"><picture>
+    <source type="image/svg+xml" srcset="assets/literature_hel_spall_coverage.svg">
+    <img src="assets/literature_hel_spall_coverage.png" loading="lazy" decoding="async" alt="Logarithmic HEL versus spall-strength plot with solid envelopes for paired data, dashed envelopes for independent intervals, separate strips for independent values and reported zero spall, and a numbered source key.">
+  </picture></a></figure>
 </section>
 <section class="page-width connection-status-section" id="connected-status-section"><div class="connection-section-heading"><div><p class="eyebrow">Experimental collections</p><h2>Connected collections</h2></div><a class="text-link" href="contribute.html#connect-source">Connect a collection →</a></div><div id="connection-status" class="connection-status" aria-live="polite">Loading source status…</div></section>
 <section class="coverage-section page-width"><div><p class="eyebrow">Record coverage</p><h2>Evidence outside the map</h2><p>Records with a missing counterpart, zero spall or a reviewed exclusion remain in the dataset. They are not plotted as positive HEL–spall pairs. Zero cannot be shown on a logarithmic axis.</p></div><div id="coverage-ledger"></div></section>

@@ -94,7 +94,7 @@ function initExplorer(){
   if(state.material&&!state.q)$('#plot-search').value=state.material;
   function syncUrl(){
     const p=new URLSearchParams();if(state.layer!=='literature')p.set('layer',state.layer);if(state.view==='pairs')p.set('view','pairs');if(state.class)p.set('class',state.class);if(state.evidence!=='all')p.set('evidence',state.evidence);if(state.q)p.set('q',state.q);if(state.source)p.set('source',state.source);if(state.material)p.set('material',state.material);if(state.selected){if(state.view==='pairs'||recordMap.has(state.selected))p.set('record',state.selected);else{const c=objects.find(c=>c.id===state.selected);if(c)p.set('material',c.material);}}
-    history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
+    history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():'')+location.hash);
   }
   function matches(r){
     if(state.class&&r.class!==state.class||state.source&&r.sourceId!==state.source||state.material&&r.material!==state.material)return false;
@@ -155,7 +155,7 @@ function initExplorer(){
   $('#clear-filters').addEventListener('click',clear);
   $('#show-labels').addEventListener('change',()=>{state.labels=$('#show-labels').checked;plot.labels=state.labels;plot.draw();});
   $('#zoom-in').addEventListener('click',()=>plot.zoom(1/1.4));$('#zoom-out').addEventListener('click',()=>plot.zoom(1.4));$('#zoom-reset').addEventListener('click',()=>plot.reset());
-  $('#share-view').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link copied, including filters and selection.');}catch{toast('Copy the current address to share this view.');}});
+  $('#share-view').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+location.search);toast('Link copied, including filters and selection.');}catch{toast('Copy the current address to share this view.');}});
   $('#export-svg').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([plot.export()],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=url;a.download=`dynamic-ashby-${state.view}.svg`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   $('#coverage-ledger').innerHTML=coverageRows()+`<div class="detail-section"><h3>Material class · clouds / total records</h3>${data.classes.map(c=>`<div class="coverage-class"><span>${swatch(c.Color_Hex)}${esc(c.Material_Class)}</span><span>${c.N_Material_Clouds} / ${c.N_Original_Records}</span></div>`).join('')}</div>`;
   document.addEventListener('ashby-connected-update',event=>{
@@ -164,6 +164,7 @@ function initExplorer(){
     connected=updated;refreshEvidenceMaps();updateClasses();render({reset:false});
   });
   render();
+  if(location.hash==='#reported-coverage')$('#reported-coverage').scrollIntoView();
 }
 
 function sourceBlock(id,count){
