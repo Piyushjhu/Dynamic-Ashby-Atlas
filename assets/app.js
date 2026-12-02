@@ -1,5 +1,6 @@
 import {AshbyPlot, esc, fmt, range, methodName, filteredClouds} from './plot.js';
 import {loadConnectedSources, initConnections, renderConnectionStatus} from './connections.js';
+import {initReportedCoverage} from './reported-coverage.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -60,6 +61,10 @@ async function boot(){
       plot.setData(data.clouds);
     }
     if($('#main-plot'))initExplorer();
+    if($('#reported-coverage')){
+      initReportedCoverage($('#reported-coverage'),data,{renderRecord,sourceBlock});
+      if(location.hash==='#reported-coverage')$('#reported-coverage').scrollIntoView();
+    }
     if($('#source-list'))initSources();
     if($('#methods-coverage')){
       $('#methods-coverage').innerHTML=coverageRows();
@@ -156,7 +161,7 @@ function initExplorer(){
   $('#show-labels').addEventListener('change',()=>{state.labels=$('#show-labels').checked;plot.labels=state.labels;plot.draw();});
   $('#zoom-in').addEventListener('click',()=>plot.zoom(1/1.4));$('#zoom-out').addEventListener('click',()=>plot.zoom(1.4));$('#zoom-reset').addEventListener('click',()=>plot.reset());
   $('#share-view').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+location.search);toast('Link copied, including filters and selection.');}catch{toast('Copy the current address to share this view.');}});
-  $('#export-svg').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([plot.export()],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=url;a.download=`dynamic-ashby-${state.view}.svg`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  $('#export-svg').addEventListener('click',()=>plot.download(`dynamic-ashby-${state.view}.svg`));
   $('#coverage-ledger').innerHTML=coverageRows()+`<div class="detail-section"><h3>Material class · clouds / total records</h3>${data.classes.map(c=>`<div class="coverage-class"><span>${swatch(c.Color_Hex)}${esc(c.Material_Class)}</span><span>${c.N_Material_Clouds} / ${c.N_Original_Records}</span></div>`).join('')}</div>`;
   document.addEventListener('ashby-connected-update',event=>{
     const updated=event.detail;
@@ -164,7 +169,6 @@ function initExplorer(){
     connected=updated;refreshEvidenceMaps();updateClasses();render({reset:false});
   });
   render();
-  if(location.hash==='#reported-coverage')$('#reported-coverage').scrollIntoView();
 }
 
 function sourceBlock(id,count){
@@ -173,12 +177,12 @@ function sourceBlock(id,count){
   return `<div class="detail-source">${external(s.url,s.citation_label||`${s.authors} (${s.year})`,'citation-link')}<small>${esc(s.source_id)}${count?` · ${count} records in this view`:''}</small><a href="sources.html#${encodeURIComponent(id)}" class="text-link" style="font-size:10px">Publication details →</a></div>`;
 }
 
-function renderRecord(r,showBack=false){
+function renderRecord(r,showBack=false,reportedLabel=''){
   let inference='';
-  if(r.inferred){
+  if(r.inferred&&!reportedLabel){
     inference=`<div class="detail-section"><h3>Inferred coordinates used on the map</h3>${recordMetrics(r,true)}<p>${esc(r.assumptions||'See the donor records and model inputs below.')}</p>${['hel','spall'].map(metric=>`<h3>${metric==='hel'?'HEL':'Spall'} basis: ${esc((r[metric+'Basis']||'').replaceAll('_',' '))}</h3><p>${esc(r[metric+'Citations'])}<br>${esc(r[metric+'Locators'])}</p>${split(r[metric+'Urls']).map(url=>external(url,'Open input source','citation-link')).join('')}${split(r[metric+'Donors']).map(id=>`<button type="button" class="record-link" data-record="${esc(id.replace('LIT:',''))}">View donor record ${esc(id)}</button>`).join('')}`).join('')}${r.modelId?`<p>Model: ${esc(r.modelId)}. <a href="methods.html#completion">Assumptions and limitations →</a></p>`:''}</div>`;
   }
-  return `${showBack&&r.cloudId?`<button type="button" class="back-link" data-back-cloud="${esc(r.cloudId)}">← Back to material cloud</button>`:''}<button class="detail-close" type="button" data-close aria-label="Clear selection">×</button><p class="eyebrow">${esc(r.class)} · ${esc(r.id)}</p><h2>${esc(r.material)}</h2><p class="state-text">${esc(r.state||'Material state unreported')}</p><span class="detail-badge">${esc(r.connected?'Connected experimental measurement':methodName(r.completion))}</span>${r.shot?`<span class="detail-badge">Shot ${esc(r.shot)}</span>`:''}${recordMetrics(r)}<div class="detail-section"><h3>${r.connected?'Experimental data source':'Original publication'}</h3>${sourceBlock(r.sourceId)}${r.connected?external(r.url,'Open this dataset','citation-link'):''}<p><strong>Location in source</strong><br>${esc(r.locator||'Unreported')}</p><p>${esc(r.extraction||'')}</p></div>${recordProvenance(r)}${inference}<div class="detail-section"><h3>Test conditions</h3>${recordConditions(r)}</div><div class="detail-section"><h3>Reported uncertainty</h3><p>HEL: ${Number.isFinite(r.helUncertainty)?`±${fmt(r.helUncertainty)} GPa`:'unreported'}<br>Spall: ${Number.isFinite(r.spallUncertainty)?`±${fmt(r.spallUncertainty)} GPa`:'unreported'}</p><p>${esc(r.uncertaintyDefinition||'Definition unreported')}</p></div>${r.notes?`<div class="detail-section"><h3>Record notes</h3><p>${esc(r.notes)}</p></div>`:''}`;
+  return `${showBack&&r.cloudId?`<button type="button" class="back-link" data-back-cloud="${esc(r.cloudId)}">← Back to material cloud</button>`:''}<button class="detail-close" type="button" data-close aria-label="Clear selection">×</button><p class="eyebrow">${esc(r.class)} · ${esc(r.id)}</p><h2>${esc(r.material)}</h2><p class="state-text">${esc(r.state||'Material state unreported')}</p><span class="detail-badge">${esc(reportedLabel||(r.connected?'Connected experimental measurement':methodName(r.completion)))}</span>${r.shot?`<span class="detail-badge">Shot ${esc(r.shot)}</span>`:''}${recordMetrics(r)}<div class="detail-section"><h3>${r.connected?'Experimental data source':'Original publication'}</h3>${sourceBlock(r.sourceId)}${r.connected?external(r.url,'Open this dataset','citation-link'):''}<p><strong>Location in source</strong><br>${esc(r.locator||'Unreported')}</p><p>${esc(r.extraction||'')}</p></div>${recordProvenance(r)}${inference}<div class="detail-section"><h3>Test conditions</h3>${recordConditions(r)}</div><div class="detail-section"><h3>Reported uncertainty</h3><p>HEL: ${Number.isFinite(r.helUncertainty)?`±${fmt(r.helUncertainty)} GPa`:'unreported'}<br>Spall: ${Number.isFinite(r.spallUncertainty)?`±${fmt(r.spallUncertainty)} GPa`:'unreported'}</p><p>${esc(r.uncertaintyDefinition||'Definition unreported')}</p></div>${r.notes?`<div class="detail-section"><h3>Record notes</h3><p>${esc(r.notes)}</p></div>`:''}`;
 }
 
 function initSources(){

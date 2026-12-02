@@ -49,3 +49,7 @@
 .reported-coverage .toolbar-actions{flex-wrap:wrap}
 .reported-coverage figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
 .reported-coverage img{display:block;width:100%;height:auto}
+.reported-map-actions{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-bottom:8px}
+.reported-map-actions .zoom-tools{position:static;flex-direction:row}
+.reported-map-actions .zoom-tools button+button{border-top:0;border-left:1px solid var(--line)}
+.reported-coverage .plot-object:focus-visible>path:last-child{stroke:var(--ink);stroke-width:3}
