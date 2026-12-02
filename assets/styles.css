@@ -53,3 +53,5 @@
 .reported-map-actions .zoom-tools{position:static;flex-direction:row}
 .reported-map-actions .zoom-tools button+button{border-top:0;border-left:1px solid var(--line)}
 .reported-coverage .plot-object:focus-visible>path:last-child{stroke:var(--ink);stroke-width:3}
+
+.plot-key>span[hidden]{display:none}

@@ -18,10 +18,10 @@ function reportedMarks(records, minimumSpan) {
       groups.get(key).push(record);
     }
     const marker = markers[role];
-    const label = interval ? 'Independent interval envelope' : roleLabels[role];
+    const label = record.evidenceLabel || (interval ? 'Independent interval envelope' : roleLabels[role]);
     return {...record, marker, hel:marker?helMin:null, spall:marker?spallMin:null,
       marginal:role==='marginal', zero:role==='zero_spall', segment:role==='summary_range',
-      evidenceLabel:`${label} · ${record.citation}`, alpha:.065,
+      evidenceLabel:record.evidenceLabel?label:`${label} · ${record.citation}`, alpha:.065,
       boundary:interval?enclosure([helMin,helMax,spallMin,spallMax],minimumSpan):null};
   });
   for (const [key, group] of groups) {
@@ -39,7 +39,7 @@ function reportedMarks(records, minimumSpan) {
 
 function matchesEvidence(record, filter) {
   if (filter === 'pairs') return pairRoles.has(record.role);
-  if (filter === 'summaries') return record.role === 'scalar_summary' || record.role === 'summary_range';
+  if (filter === 'summaries') return record.role === 'scalar_summary' || record.role === 'summary_range' || record.evidenceGroup === 'compiled_ceramic_ranges';
   if (filter === 'zero') return record.role === 'zero_spall';
   return !filter || record.role === filter;
 }
@@ -99,6 +99,8 @@ export function initReportedCoverage(section, data, {renderRecord, sourceBlock})
     panel.innerHTML = selectionMarkup();
     const sources = new Set(visible.map(record => record.sourceId));
     get('#reported-count').textContent = `${visible.length} reported records · ${sources.size} publications`;
+    const ceramicKey=get('#reported-ceramic-key');
+    if(ceramicKey)ceramicKey.hidden=!visible.some(record=>record.evidenceGroup==='compiled_ceramic_ranges');
     plot.setData(marks,{labels:labels.checked});
   }
 

@@ -14146,21 +14146,21 @@ z
     </g>
    </g>
    <g id="patch_81">
-    <path d="M 375.538413 293.584088 
-Q 388.441816 304.471335 401.34522 315.358581 
+    <path d="M 408.101444 261.975762 
+Q 408.101444 287.001563 408.101444 312.027363 
 " style="fill: none; stroke: #777777; stroke-width: 0.45; stroke-linecap: round"/>
    </g>
    <g id="text_40">
     <g id="patch_82">
-     <path d="M 358.28404 292.29806 
-L 377.069977 292.29806 
-L 377.069977 281.603997 
-L 358.28404 281.603997 
+     <path d="M 398.708476 259.972646 
+L 417.494413 259.972646 
+L 417.494413 249.278584 
+L 398.708476 249.278584 
 z
 " style="fill: #ffffff; opacity: 0.8"/>
     </g>
     <!-- [36] -->
-    <g style="fill: #e64b35" transform="translate(358.50404 289.79556) scale(0.11 -0.11)">
+    <g style="fill: #e64b35" transform="translate(398.928476 257.470146) scale(0.11 -0.11)">
      <use xlink:href="#LiberationSans-5b"/>
      <use xlink:href="#LiberationSans-33" transform="translate(27.783203 0)"/>
      <use xlink:href="#LiberationSans-36" transform="translate(83.398438 0)"/>
@@ -14234,21 +14234,21 @@ z
     </g>
    </g>
    <g id="patch_89">
-    <path d="M 414.103733 262.686505 
-Q 414.103733 295.142617 414.103733 327.598728 
+    <path d="M 354.944037 304.637716 
+Q 383.60132 316.727508 412.258603 328.817299 
 " style="fill: none; stroke: #777777; stroke-width: 0.45; stroke-linecap: round"/>
    </g>
    <g id="text_44">
     <g id="patch_90">
-     <path d="M 404.710764 260.692744 
-L 423.496701 260.692744 
-L 423.496701 249.998682 
-L 404.710764 249.998682 
+     <path d="M 334.310764 305.242744 
+L 353.096701 305.242744 
+L 353.096701 294.548682 
+L 334.310764 294.548682 
 z
 " style="fill: #ffffff; opacity: 0.8"/>
     </g>
     <!-- [40] -->
-    <g style="fill: #e64b35" transform="translate(404.930764 258.190244) scale(0.11 -0.11)">
+    <g style="fill: #e64b35" transform="translate(334.530764 302.740244) scale(0.11 -0.11)">
      <use xlink:href="#LiberationSans-5b"/>
      <use xlink:href="#LiberationSans-34" transform="translate(27.783203 0)"/>
      <use xlink:href="#LiberationSans-30" transform="translate(83.398438 0)"/>
@@ -14278,21 +14278,21 @@ z
     </g>
    </g>
    <g id="patch_93">
-    <path d="M 384.209508 266.834617 
-Q 414.712872 292.571831 445.216236 318.309044 
+    <path d="M 352.381741 279.790217 
+Q 398.644198 299.307191 444.906655 318.824165 
 " style="fill: none; stroke: #777777; stroke-width: 0.45; stroke-linecap: round"/>
    </g>
    <g id="text_46">
     <g id="patch_94">
-     <path d="M 366.953875 265.547525 
-L 385.739812 265.547525 
-L 385.739812 254.853463 
-L 366.953875 254.853463 
+     <path d="M 331.753875 280.397525 
+L 350.539812 280.397525 
+L 350.539812 269.703463 
+L 331.753875 269.703463 
 z
 " style="fill: #ffffff; opacity: 0.8"/>
     </g>
     <!-- [47] -->
-    <g style="fill: #b09c85" transform="translate(367.173875 263.045025) scale(0.11 -0.11)">
+    <g style="fill: #b09c85" transform="translate(331.973875 277.895025) scale(0.11 -0.11)">
      <use xlink:href="#LiberationSans-5b"/>
      <use xlink:href="#LiberationSans-34" transform="translate(27.783203 0)"/>
      <use xlink:href="#LiberationSans-37" transform="translate(83.398438 0)"/>
@@ -14322,21 +14322,21 @@ z
     </g>
    </g>
    <g id="patch_97">
-    <path d="M 342.646553 300.300191 
-Q 371.303836 312.389982 399.961118 324.479774 
+    <path d="M 401.806248 392.167395 
+Q 401.806248 359.711284 401.806248 327.255173 
 " style="fill: none; stroke: #777777; stroke-width: 0.45; stroke-linecap: round"/>
    </g>
    <g id="text_48">
     <g id="patch_98">
-     <path d="M 322.013279 300.905219 
-L 340.799217 300.905219 
-L 340.799217 290.211156 
-L 322.013279 290.211156 
+     <path d="M 392.413279 404.855219 
+L 411.199217 404.855219 
+L 411.199217 394.161156 
+L 392.413279 394.161156 
 z
 " style="fill: #ffffff; opacity: 0.8"/>
     </g>
     <!-- [52] -->
-    <g style="fill: #00a087" transform="translate(322.233279 298.402719) scale(0.11 -0.11)">
+    <g style="fill: #00a087" transform="translate(392.633279 402.352719) scale(0.11 -0.11)">
      <use xlink:href="#LiberationSans-5b"/>
      <use xlink:href="#LiberationSans-35" transform="translate(27.783203 0)"/>
      <use xlink:href="#LiberationSans-32" transform="translate(83.398438 0)"/>
@@ -14828,21 +14828,21 @@ z
     </g>
    </g>
    <g id="patch_143">
-    <path d="M 341.322948 283.105855 
-Q 368.454571 294.552009 395.586194 305.998162 
+    <path d="M 334.894733 254.011014 
+Q 365.398097 279.748227 395.901461 305.485441 
 " style="fill: none; stroke: #777777; stroke-width: 0.45; stroke-linecap: round"/>
    </g>
    <g id="text_71">
     <g id="patch_144">
-     <path d="M 314.580584 282.423922 
-L 339.483553 282.423922 
-L 339.483553 271.729859 
-L 314.580584 271.729859 
+     <path d="M 314.580584 252.723922 
+L 339.483553 252.723922 
+L 339.483553 242.029859 
+L 314.580584 242.029859 
 z
 " style="fill: #ffffff; opacity: 0.8"/>
     </g>
     <!-- [103] -->
-    <g style="fill: #00a087" transform="translate(314.800584 279.921422) scale(0.11 -0.11)">
+    <g style="fill: #00a087" transform="translate(314.800584 250.221422) scale(0.11 -0.11)">
      <use xlink:href="#LiberationSans-5b"/>
      <use xlink:href="#LiberationSans-31" transform="translate(27.783203 0)"/>
      <use xlink:href="#LiberationSans-30" transform="translate(83.398438 0)"/>
